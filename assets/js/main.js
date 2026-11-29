@@ -1,221 +1,190 @@
 /**
-* Template Name: Lonely
-* Template URL: https://bootstrapmade.com/free-html-bootstrap-template-lonely/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
+ * Portfolio interactions.
+ * Based on the original BootstrapMade template scripts, with guards so
+ * optional elements and vendor libraries do not break the page.
+ */
+(() => {
   "use strict";
 
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
-  }
+  const body = document.body;
+  const header = document.querySelector("#header");
+  const scrollTopButton = document.querySelector("#scroll-top");
+  const mobileNavToggle = document.querySelector(".mobile-nav-toggle");
+  const navMenu = document.querySelector("#navmenu");
 
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+  const toggleScrolled = () => {
+    if (!header) return;
+    if (
+      !header.classList.contains("scroll-up-sticky") &&
+      !header.classList.contains("sticky-top") &&
+      !header.classList.contains("fixed-top")
+    ) return;
+    body.classList.toggle("scrolled", window.scrollY > 100);
+  };
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
-
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+  const toggleScrollTop = () => {
+    if (scrollTopButton) {
+      scrollTopButton.classList.toggle("active", window.scrollY > 100);
     }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
+  };
 
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
+  const closeMobileNav = () => {
+    body.classList.remove("mobile-nav-active");
+    if (mobileNavToggle) {
+      mobileNavToggle.classList.add("bi-list");
+      mobileNavToggle.classList.remove("bi-x");
+      mobileNavToggle.setAttribute("aria-expanded", "false");
+    }
+  };
 
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
-  }
-  window.addEventListener('load', aosInit);
+  const toggleMobileNav = () => {
+    if (!mobileNavToggle) return;
+    const isOpen = body.classList.toggle("mobile-nav-active");
+    mobileNavToggle.classList.toggle("bi-list", !isOpen);
+    mobileNavToggle.classList.toggle("bi-x", isOpen);
+    mobileNavToggle.setAttribute("aria-expanded", String(isOpen));
+  };
 
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
-    });
-  });
+  document.addEventListener("scroll", () => {
+    toggleScrolled();
+    toggleScrollTop();
+    updateNavScrollspy();
+  }, { passive: true });
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  window.addEventListener("load", () => {
+    toggleScrolled();
+    toggleScrollTop();
 
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
+    const preloader = document.querySelector("#preloader");
+    if (preloader) preloader.remove();
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+    if (window.AOS && typeof window.AOS.init === "function") {
+      window.AOS.init({
+        duration: 600,
+        easing: "ease-in-out",
+        once: true,
+        mirror: false
       });
-    });
+    }
 
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
-      }
-    });
-  }
-
-  window.addEventListener("load", initSwiper);
-
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
     if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        window.setTimeout(() => {
+          const margin = parseInt(getComputedStyle(target).scrollMarginTop, 10) || 0;
           window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
+            top: target.getBoundingClientRect().top + window.scrollY - margin,
+            behavior: "smooth"
           });
         }, 100);
       }
     }
+
+    initOptionalLibraries();
+    updateNavScrollspy();
   });
 
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
+  if (mobileNavToggle) {
+    mobileNavToggle.addEventListener("click", toggleMobileNav);
+    mobileNavToggle.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleMobileNav();
       }
-    })
+    });
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
 
+  if (navMenu) {
+    navMenu.querySelectorAll("a[href^='#']").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (body.classList.contains("mobile-nav-active")) closeMobileNav();
+      });
+    });
+  }
+
+  if (scrollTopButton) {
+    scrollTopButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function updateNavScrollspy() {
+    if (!navMenu) return;
+    const links = navMenu.querySelectorAll("a[href^='#']");
+    let activeLink = null;
+
+    links.forEach((link) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      const top = target.offsetTop;
+      const bottom = top + target.offsetHeight;
+      if (window.scrollY + 180 >= top && window.scrollY + 180 < bottom) {
+        activeLink = link;
+      }
+    });
+
+    links.forEach((link) => link.classList.toggle("active", link === activeLink));
+  }
+
+  function initOptionalLibraries() {
+    if (window.GLightbox) {
+      window.GLightbox({ selector: ".glightbox" });
+    }
+
+    if (window.Waypoint) {
+      document.querySelectorAll(".skills-animation").forEach((item) => {
+        new window.Waypoint({
+          element: item,
+          offset: "80%",
+          handler: function () {
+            item.querySelectorAll(".progress .progress-bar").forEach((bar) => {
+              bar.style.width = `${bar.getAttribute("aria-valuenow") || 0}%`;
+            });
+          }
+        });
+      });
+    }
+
+    if (window.imagesLoaded && window.Isotope) {
+      document.querySelectorAll(".isotope-layout").forEach((element) => {
+        const container = element.querySelector(".isotope-container");
+        if (!container) return;
+        window.imagesLoaded(container, () => {
+          const isotope = new window.Isotope(container, {
+            itemSelector: ".isotope-item",
+            layoutMode: element.getAttribute("data-layout") || "masonry",
+            filter: element.getAttribute("data-default-filter") || "*",
+            sortBy: element.getAttribute("data-sort") || "original-order"
+          });
+
+          element.querySelectorAll(".isotope-filters li").forEach((filter) => {
+            filter.addEventListener("click", () => {
+              const active = element.querySelector(".isotope-filters .filter-active");
+              if (active) active.classList.remove("filter-active");
+              filter.classList.add("filter-active");
+              isotope.arrange({ filter: filter.getAttribute("data-filter") });
+            });
+          });
+        });
+      });
+    }
+
+    if (window.Swiper) {
+      document.querySelectorAll(".init-swiper").forEach((element) => {
+        const configElement = element.querySelector(".swiper-config");
+        if (!configElement) return;
+        try {
+          const config = JSON.parse(configElement.textContent.trim());
+          if (element.classList.contains("swiper-tab") && window.initSwiperWithCustomPagination) {
+            window.initSwiperWithCustomPagination(element, config);
+          } else {
+            new window.Swiper(element, config);
+          }
+        } catch (error) {
+          console.error("Unable to initialize a slider:", error);
+        }
+      });
+    }
+  }
 })();
