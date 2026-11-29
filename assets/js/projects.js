@@ -12,10 +12,10 @@
       title: "Personal Developer Portfolio",
       description:
         "A responsive portfolio website showcasing my projects, technical skills and software development journey.",
-      image: "assets/img/projects/portfolio.png",
+      image: "assets/img/projects/Portfolio.png",
       previewClass: "portfolio-preview",
       category: "WEB DEVELOPMENT",
-      number: "03",
+      number: "01",
       icon: "bi-person-workspace",
       features: [
         "Responsive design",
@@ -37,7 +37,7 @@
       image: "assets/img/projects/travel-ease.png",
       previewClass: "travel-preview",
       category: "BACKEND WEB APPLICATION",
-      number: "01",
+      number: "02",
       icon: "bi-airplane",
       features: [
         "Django backend development",
@@ -60,7 +60,7 @@
       image: "assets/img/projects/expense-tracker.png",
       previewClass: "expense-preview",
       category: "PYTHON APPLICATION",
-      number: "02",
+      number: "03",
       icon: "bi-wallet2",
       features: [
         "Expense recording",
@@ -74,6 +74,26 @@
       ],
       github: "https://github.com/rotichbrimin/Expense_tracker",
     },
+    {
+    title: "Expense Tracker with Excel Integration",
+    description:
+        "A spreadsheet-integrated expense management project that connects a Python application with Microsoft Excel, allowing users to view, edit and manage expense records.",
+    image: "assets/img/projects/Excel.png",
+    previewClass: "expense-preview",
+    category: "PYTHON & EXCEL",
+    number: "04",
+    icon: "bi-file-earmark-excel",
+    features: [
+        "Python application and Excel integration",
+        "Viewing and editing expense records in Excel",
+        "Spreadsheet-based expense management"
+    ],
+    technologies: [
+        { name: "Python", icon: "bi-code-slash" },
+        { name: "Microsoft Excel", icon: "bi-file-earmark-excel" }
+    ],
+    github: ""
+}
   ];
 
   const container = document.getElementById("projects-container");
