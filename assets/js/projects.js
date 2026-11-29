@@ -78,7 +78,7 @@
     title: "Expense Tracker with Excel Integration",
     description:
         "A spreadsheet-integrated expense management project that connects a Python application with Microsoft Excel, allowing users to view, edit and manage expense records.",
-    image: "assets/img/projects/Excel.png",
+    image: "assets/img/projects/excel.png",
     previewClass: "expense-preview",
     category: "PYTHON & EXCEL",
     number: "04",
