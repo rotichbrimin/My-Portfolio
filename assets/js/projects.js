@@ -157,7 +157,7 @@
             </div>
             <div class="project-actions">
               <a href="${escapeHTML(project.github)}" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github" aria-hidden="true"></i> View Github Source Code
+                <i class="bi bi-github" aria-hidden="true"></i> View Github Repository
               </a>
               <span class="project-status"><i class="bi bi-code-slash" aria-hidden="true"></i> Project Github repository</span>
             </div>
