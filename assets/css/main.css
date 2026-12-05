@@ -2134,7 +2134,7 @@ section,
 /* PROJECT CONTENT */
 
 .project-content {
-    padding: 28px;
+    padding: 22px;
 }
 
 .project-category {
@@ -2145,7 +2145,7 @@ section,
 
 .project-content h3 {
     color: #ffffff;
-    font-size: 24px;
+    font-size: 21px;
     margin: 12px 0;
 }
 
@@ -2244,7 +2244,7 @@ section,
 /* PROJECT SCREENSHOTS */
 
 .project-preview.has-image {
-    height: 220px;
+    height: 180px;
     padding: 0;
     overflow: hidden;
     background: #171320;
@@ -2285,7 +2285,7 @@ section,
 /* PROJECT FEATURES */
 
 .project-features {
-    margin: 22px 0;
+    margin: 16px 0;
 }
 
 .project-features h4 {

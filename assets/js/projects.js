@@ -43,6 +43,8 @@
         "Django backend development",
         "Database management with MySQL",
         "Travel booking workflows",
+        "M-Pesa ",
+        "Email"
       ],
       technologies: [
         { name: "Python", icon: "bi-code-slash" },
@@ -155,9 +157,9 @@
             </div>
             <div class="project-actions">
               <a href="${escapeHTML(project.github)}" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-github" aria-hidden="true"></i> View Source
+                <i class="bi bi-github" aria-hidden="true"></i> View Github Source Code
               </a>
-              <span class="project-status"><i class="bi bi-code-slash" aria-hidden="true"></i> Project repository</span>
+              <span class="project-status"><i class="bi bi-code-slash" aria-hidden="true"></i> Project Github repository</span>
             </div>
           </div>
         </article>

@@ -7,19 +7,19 @@ const testimonials = [
         message:
             "I'm currently building my experience through academic projects, personal development and collaboration. Genuine feedback from my collaborators will appear here.",
 
-        image: "assets/img/testimonials/testimonials-1.jpg"
+        image: "assets/img/IMG-20251106-WA0107.jpg"
     }, 
-    {
-        name: "Alex Morgan",
+    // {
+    //     name: "Alex Morgan",
 
-        role: "Project Collaborator",
+    //     role: "Project Collaborator",
 
-        message:
-            "Brimin is committed to learning and solving problems. Working together on projects has shown his willingness to understand challenges, explore solutions and improve his development skills.",
+    //     message:
+    //         "Brimin is committed to learning and solving problems. Working together on projects has shown his willingness to understand challenges, explore solutions and improve his development skills.",
 
-        image: "assets/img/testimonials/testimonials-2.jpg"
+    //     image: "assets/img/testimonials/testimonials-2.jpg"
 
-    }
+    // }
 ];
 
 
