@@ -43,8 +43,8 @@
         "Django backend development",
         "Database management with MySQL",
         "Travel booking workflows",
-        "M-Pesa ",
-        "Email"
+        "M-Pesa payment integration",
+        "Automated email notifications"
       ],
       technologies: [
         { name: "Python", icon: "bi-code-slash" },
@@ -76,26 +76,26 @@
       ],
       github: "https://github.com/rotichbrimin/Expense_tracker",
     },
-    {
-    title: "Expense Tracker with Excel Integration",
-    description:
-        "A spreadsheet-integrated expense management project that connects a Python application with Microsoft Excel, allowing users to view, edit and manage expense records.",
-    image: "assets/img/projects/expense-excel.png",
-    previewClass: "expense-preview",
-    category: "PYTHON & EXCEL",
-    number: "04",
-    icon: "bi-file-earmark-excel",
-    features: [
-        "Python application and Excel integration",
-        "Viewing and editing expense records in Excel",
-        "Spreadsheet-based expense management"
-    ],
-    technologies: [
-        { name: "Python", icon: "bi-code-slash" },
-        { name: "Microsoft Excel", icon: "bi-file-earmark-excel" }
-    ],
-    github: ""
-}
+//     {
+//     title: "Expense Tracker with Excel Integration",
+//     description:
+//         "A spreadsheet-integrated expense management project that connects a Python application with Microsoft Excel, allowing users to view, edit and manage expense records.",
+//     image: "assets/img/projects/expense-excel.png",
+//     previewClass: "expense-preview",
+//     category: "PYTHON & EXCEL",
+//     number: "04",
+//     icon: "bi-file-earmark-excel",
+//     features: [
+//         "Python application and Excel integration",
+//         "Viewing and editing expense records in Excel",
+//         "Spreadsheet-based expense management"
+//     ],
+//     technologies: [
+//         { name: "Python", icon: "bi-code-slash" },
+//         { name: "Microsoft Excel", icon: "bi-file-earmark-excel" }
+//     ],
+//     github: ""
+// }
   ];
 
   const container = document.getElementById("projects-container");
